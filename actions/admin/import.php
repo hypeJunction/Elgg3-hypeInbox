@@ -5,9 +5,7 @@ use hypeJunction\Inbox\Message;
 $limit = get_input('limit', 20);
 $offset = get_input('offset', 0);
 
-$ha = access_get_show_hidden_status();
-access_show_hidden_entities(true);
-
+elgg_call(ELGG_SHOW_DISABLED_ENTITIES, function () use (&$offset, $limit) {
 $messages = array();
 $batch = hypeInbox()->model->getUnhashedMessages(array(
 	'limit' => $limit,
@@ -46,6 +44,5 @@ print json_encode(array(
 	'offset' => $offset
 ));
 
-access_show_hidden_entities($ha);
-
 forward(REFERER);
+});
