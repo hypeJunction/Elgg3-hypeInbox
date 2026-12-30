@@ -1,6 +1,5 @@
 {
     "name": "hypejunction/hypeinbox",
-    "version": "4.0.0",
     "type": "elgg-plugin",
     "description": "Enhanced messaging capabilities",
     "homepage": "http://hypejunction.com",
