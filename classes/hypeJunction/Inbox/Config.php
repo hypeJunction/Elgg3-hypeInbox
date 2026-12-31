@@ -110,24 +110,6 @@ class Config {
 	}
 
 	/**
-	 * Registers label translations
-	 * @return void
-	 * @deprecated 6.0
-	 */
-	public function registerLabels() {
-		$message_types = $this->getMessageTypes();
-
-		// Register label translations for custom message types
-		foreach ($message_types as $type => $options) {
-			$ruleset = $this->getRuleset($type);
-			add_translation('en', [
-				$ruleset->getSingularLabel(false) => $ruleset->getSingularLabel('en'),
-				$ruleset->getPluralLabel(false) => $ruleset->getPluralLabel('en')
-			]);
-		}
-	}
-
-	/**
 	 * Returns an array of predefined and admin defined message types
 	 * @return array
 	 */
@@ -200,9 +182,9 @@ class Config {
 				JOIN {$this->dbprefix}entities e2 ON e2.guid = er.guid_two
 				WHERE (e1.type = 'user' AND e2.type = 'user')";
 
-			$data = get_data($query);
+			$data = elgg()->db->getConnection('read')->executeQuery($query)->fetchAllAssociative();
 			foreach ($data as $rel) {
-				$relationships[] = $rel->relationship;
+				$relationships[] = $rel['relationship'];
 			}
 
 			$this->userRelationships = $relationships;
@@ -226,9 +208,9 @@ class Config {
 				JOIN {$this->dbprefix}entities e2 ON e2.guid = er.guid_two
 				WHERE (e1.type = 'user' AND e2.type = 'group')";
 
-			$data = get_data($query);
+			$data = elgg()->db->getConnection('read')->executeQuery($query)->fetchAllAssociative();
 			foreach ($data as $rel) {
-				$relationships[] = $rel->relationship;
+				$relationships[] = $rel['relationship'];
 			}
 
 			$this->userGroupRelationships = $relationships;
