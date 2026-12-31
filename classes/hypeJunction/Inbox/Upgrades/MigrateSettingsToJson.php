@@ -26,10 +26,16 @@ class MigrateSettingsToJson extends Batch {
 	}
 
 	/**
-     * @return bool
-     */
-    public function needsIncrementOffset(): bool {
-		return false;
+	 * Elgg only treats a needsIncrementOffset() === false batch as finished when
+	 * countItems() shrinks to zero (Upgrade\Loop::isCompleted). countItems() here is
+	 * a constant, so returning false made the runner call run() forever and every
+	 * later upgrade stayed pending. run() does all of its work in one pass, so let
+	 * the loop finish on processed >= count instead.
+	 *
+	 * @return bool
+	 */
+	public function needsIncrementOffset(): bool {
+		return true;
 	}
 
 	/**
